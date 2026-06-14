@@ -1,0 +1,198 @@
+.container {
+  padding: 30px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  -webkit-app-region: drag;
+}
+
+.title {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.generateBtn {
+  background-color: var(--accent-primary);
+  color: #FFFFFF;
+  border: none;
+  padding: 10px 16px;
+  border-radius: var(--radius-md);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s ease, transform 0.1s ease;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  -webkit-app-region: no-drag;
+}
+
+.generateBtn:hover {
+  background-color: var(--accent-hover);
+}
+
+.generateBtn:active {
+  transform: scale(0.98);
+}
+
+.listSection {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.sectionTitle {
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  letter-spacing: 0.5px;
+  margin-bottom: 4px;
+}
+
+.emptyState {
+  background-color: var(--bg-sidebar);
+  border: 1px dashed var(--border-active);
+  border-radius: var(--radius-lg);
+  padding: 40px;
+  text-align: center;
+  color: var(--text-secondary);
+  font-size: 13px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.deviceCard {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.deviceCard:hover {
+  border-color: var(--border-active);
+  box-shadow: var(--shadow-sm);
+}
+
+.deviceLeft {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.statusDot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background-color: var(--text-muted);
+}
+
+.statusDotOnline {
+  background-color: var(--accent-success);
+  box-shadow: 0 0 6px var(--accent-success);
+}
+
+.statusDotOffline {
+  background-color: var(--text-muted);
+}
+
+.deviceMeta {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.deviceNameRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.deviceName {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.pairedBadge {
+  font-size: 10px;
+  font-weight: 600;
+  background-color: var(--bg-input);
+  color: var(--accent-primary);
+  padding: 2px 6px;
+  border-radius: var(--radius-sm);
+}
+
+.deviceSub {
+  font-size: 12px;
+  color: var(--text-secondary);
+  font-family: monospace;
+}
+
+.actionBtn {
+  border: none;
+  padding: 8px 14px;
+  border-radius: var(--radius-md);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.actionBtnPair {
+  background-color: var(--accent-primary);
+  color: #FFFFFF;
+}
+
+.actionBtnPair:hover {
+  background-color: var(--accent-hover);
+}
+
+.actionBtnRemove {
+  background-color: var(--bg-input);
+  color: var(--accent-danger);
+  border: 1px solid transparent;
+}
+
+.actionBtnRemove:hover {
+  background-color: var(--accent-danger);
+  color: #FFFFFF;
+}
+
+/* PIN Input design */
+.pinInputContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.pinInput {
+  background-color: var(--bg-primary);
+  border: 1px solid var(--border-active);
+  color: var(--text-primary);
+  font-size: 24px;
+  font-weight: bold;
+  letter-spacing: 4px;
+  text-align: center;
+  padding: 12px;
+  border-radius: var(--radius-md);
+  outline: none;
+  font-family: monospace;
+}
+
+.pinInput:focus {
+  border-color: var(--accent-primary);
+}

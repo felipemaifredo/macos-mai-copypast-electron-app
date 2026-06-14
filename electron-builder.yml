@@ -1,0 +1,15 @@
+appId: com.maiapps.mailocalpaste
+productName: Mai LocalPaste
+directories:
+  output: release
+files:
+  - out/**/*
+mac:
+  target:
+    - dmg
+win:
+  target:
+    - nsis
+linux:
+  target:
+    - AppImage

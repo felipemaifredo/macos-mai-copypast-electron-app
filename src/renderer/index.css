@@ -1,0 +1,75 @@
+:root {
+  /* Backgrounds */
+  --bg-primary: #0A0A0C;      /* Fundo da janela principal (Obsidiana Profundo) */
+  --bg-sidebar: #121215;      /* Fundo da barra lateral esquerda */
+  --bg-card: #18181F;         /* Fundo de cartões, listas e itens de histórico */
+  --bg-input: #22222A;        /* Fundo de inputs e caixas de texto */
+
+  /* Borders & Dividers */
+  --border-subtle: rgba(255, 255, 255, 0.05);   /* Bordas discretas e semitransparentes */
+  --border-active: rgba(10, 132, 255, 0.3);      /* Bordas de foco ou elementos ativos */
+
+  /* Accents & Status */
+  --accent-primary: #0A84FF;  /* Azul macOS Sonoma */
+  --accent-hover: #359AFF;    /* Azul mais claro no hover */
+  --accent-success: #30D158;  /* Verde de status ativo */
+  --accent-warning: #FF9F0A;  /* Laranja para pendente */
+  --accent-danger: #FF453A;   /* Vermelho para exclusões */
+
+  /* Typography */
+  --text-primary: #F5F5F7;    /* Texto principal de alto contraste */
+  --text-secondary: #8E8E93;  /* Texto secundário */
+  --text-muted: #636366;      /* Texto desabilitado ou marca d'água */
+  
+  /* Radii & Shadows */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.5);
+  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.7);
+  --shadow-lg: 0 16px 40px rgba(0, 0, 0, 0.8);
+}
+
+/* Base resets & selections */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  user-select: none;
+}
+
+html, body, #root {
+  height: 100%;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: -apple-system, BlinkMacSystemFont, "San Francisco", "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  overflow: hidden;
+}
+
+::selection {
+  background-color: rgba(10, 132, 255, 0.3);
+  color: var(--text-primary);
+}
+
+/* Custom modern scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: var(--radius-sm);
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.2);
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
