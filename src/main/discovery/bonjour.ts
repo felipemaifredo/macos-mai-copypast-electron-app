@@ -100,7 +100,7 @@ export function startDiscovery(
   if (!bonjourInstance) {
     const localIp = getLocalIPv4()
     bonjourInstance = new Bonjour(
-      (localIp ? { interface: localIp } : undefined) as any,
+      (localIp ? { bind: "0.0.0.0", interface: localIp } : undefined) as any,
       (err: any) => {
         console.error("Bonjour service error:", err)
       }
