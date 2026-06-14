@@ -1,5 +1,8 @@
 //Libs
 import Bonjour from "bonjour-service"
+import * as os from "os"
+
+//Imports
 import { readDevices } from "../storage/store"
 
 //Types
@@ -20,6 +23,27 @@ const discoveredDevicesMap = new Map<string, DiscoveredDevice>()
 let onUpdateCallback: ((devices: DiscoveredDevice[]) => void) | null = null
 
 //Funcs
+function getLocalIPv4(): string | undefined {
+  const interfaces = os.networkInterfaces()
+  
+  // Prioritize active physical interfaces
+  const names = Object.keys(interfaces).sort((a, b) => {
+    const priorityA = /^(en|eth|wlan)\d+/i.test(a) ? 0 : 1
+    const priorityB = /^(en|eth|wlan)\d+/i.test(b) ? 0 : 1
+    return priorityA - priorityB
+  })
+
+  for (const name of names) {
+    const netInterface = interfaces[name]
+    if (!netInterface) continue
+    for (const details of netInterface) {
+      if (details.internal) continue
+      if (details.family !== "IPv4") continue
+      return details.address
+    }
+  }
+  return undefined
+}
 function getIPv4(addresses: string[] | undefined): string {
   if (!addresses || addresses.length === 0) {
     return ""
@@ -74,7 +98,13 @@ export function startDiscovery(
   onUpdateCallback = onUpdate
   
   if (!bonjourInstance) {
-    bonjourInstance = new Bonjour()
+    const localIp = getLocalIPv4()
+    bonjourInstance = new Bonjour(
+      (localIp ? { interface: localIp } : undefined) as any,
+      (err: any) => {
+        console.error("Bonjour service error:", err)
+      }
+    )
   }
 
   // Publish our local service
